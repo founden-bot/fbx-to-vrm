@@ -80,6 +80,7 @@ In a web page, use `writeVrm` from `src/vrm-write.ts`. It takes a [glTF Transfor
 **FBX を VRM に変換するツールです。** Unity も Blender も使わず、コマンド一つで、リグ付きの FBX・GLB・glTF を VRM 0.x または VRM 1.0 のアバターにします。Mixamo のキャラクターにも対応し、指、まばたき、口の形も自動でつなぎます。無料、オープンソース（MIT）です。
 
 - インストールせずにブラウザで変換：[almighty.you/fbx-to-vrm](https://almighty.you/fbx-to-vrm)
+- 仕組みと、作る途中ではまった点：[Qiita の記事](https://qiita.com/almighty3d/items/7974ddd92287ffa4dd1e)
 - イラストや写真から VRM を作る：[almighty.you/ja/image-to-vrm](https://almighty.you/ja/image-to-vrm)（結果を見てから 800 円）
 
 ## Licence
