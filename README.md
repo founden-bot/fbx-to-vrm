@@ -1,2 +1,87 @@
-# fbx-to-vrm
-Convert a rigged FBX, GLB or glTF character (Mixamo, Unreal, Unity, VRoid) to a VRM avatar from the command line. No Unity, no Blender. VRM 0.x and 1.0, with fingers, blinking and mouth shapes.
+# FBX to VRM
+
+Turns a rigged FBX, GLB or glTF character into a **VRM avatar** (VRM 0.x or VRM 1.0) with one command. Free and open source (MIT). No Unity, no Blender, no account, nothing uploaded.
+
+A VRM is the avatar file that VTuber and virtual-world apps open: VSeeFace, Warudo, VMagicMirror, 3tene, cluster, and web pages made with three-vrm. An FBX from Mixamo or a game engine has the same body and skeleton, but not the names, the pose and the settings those apps need. This program adds them.
+
+![A fox-eared character made from an FBX file: standing in a T-pose, smiling, and speaking](examples/fox.jpg)
+
+The picture shows [`examples/fox.fbx`](examples/fox.fbx) after conversion, opened with three-vrm. She blinks, smiles and moves her mouth because the FBX has those face shapes and the program connected them.
+
+## Convert without installing anything
+
+The same conversion runs in the browser at **[almighty.you/fbx-to-vrm](https://almighty.you/fbx-to-vrm)**, free for a few files a day. Your model stays on your computer. It also reads Blender, MMD and Mixamo files.
+
+No character yet? **[Image to VRM](https://almighty.you/image-to-vrm)** makes one from a drawing or a photo, with a face that blinks and talks, and shows you the result first. It costs $5, and only if you keep it. Also in [日本語](https://almighty.you/ja/image-to-vrm), [한국어](https://almighty.you/ko/image-to-vrm) and [繁體中文](https://almighty.you/zh-tw/image-to-vrm).
+
+## Convert on your computer
+
+You need [Node](https://nodejs.org) 20 or newer.
+
+```sh
+git clone https://github.com/founden-bot/fbx-to-vrm
+cd fbx-to-vrm
+npm install
+npx tsx src/cli.ts examples/fox.fbx --name Fox --author "Your name" --out fox.vrm
+```
+
+It answers with what it made:
+
+```
+fox.vrm: VRM 0.x, 52 humanoid bones with fingers, 1.60 m tall, 59,024 triangles, 10.5 MB
+expressions: blink, blinkLeft, blinkRight, aa, ih, ou, ee, oh, happy, sad
+- Its arms rested 59° from level, so the avatar was posed in a T-pose, the rest pose VRM apps expect.
+```
+
+| Option | What it does | Without it |
+| --- | --- | --- |
+| `--vrm 0` or `--vrm 1` | the VRM version | `0`: VRM 0.x, which most apps read |
+| `--name`, `--author` | what VRM apps show for the avatar | the file's name, "Unknown" |
+| `--toon` | shades it like an anime character | the materials it came with |
+| `--out` | where to write it | the model's name with `.vrm` |
+
+## What it does to your model
+
+1. **Finds the bones.** It knows the names used by Mixamo, Unreal, Unity, VRoid, Rigify, Character Creator, Daz and MMD. When the names say nothing, it goes by the shape of the skeleton.
+2. **Turns it to the front**, brings centimetres to metres and puts the feet on the floor.
+3. **Raises the arms to a T-pose** when they hang lower, and binds the body to the skeleton again in that pose.
+4. **Connects the face.** Blinking, the five mouth shapes and the moods are found among the model's blend shapes, by the names of VRoid, ARKit, VRChat, Oculus and MMD.
+5. **Redraws pictures** that VRM apps cannot read (WebP, AVIF) as PNG or JPEG.
+
+## What it cannot do
+
+- A model **without a skeleton** has to get one first. [Mixamo](https://www.mixamo.com) does that, and so does [Auto-rig](https://almighty.you/auto-rig), free in the browser.
+- A model **without face shapes** still moves its head, body, arms and hands, but its face stays still.
+- Hair and clothes do not sway by themselves yet. The [VRM editor](https://almighty.you/vrm-editor) adds that.
+- Animations are left out. VRM apps move the avatar from your camera or tracker.
+- The licence written into the avatar is the strictest one. If you made the character, loosen it yourself; if you did not, check that you may use it.
+
+If you already work in Unity or Blender, [UniVRM](https://github.com/vrm-c/UniVRM) and the [VRM add-on for Blender](https://github.com/saturday06/VRM-Addon-for-Blender) give you more control over every setting.
+
+## Use it in your own program
+
+```ts
+import { writeFile } from "node:fs/promises";
+import { toVrm } from "./src/index.ts";
+
+const avatar = await toVrm("character.fbx", { version: "1", name: "Fox", author: "Your name" });
+await writeFile("character.vrm", avatar.bytes);
+console.log(avatar.bones, avatar.expressions, avatar.notes);
+```
+
+In a web page, use `writeVrm` from `src/vrm-write.ts`. It takes a [glTF Transform](https://gltf-transform.dev) document and needs nothing from Node.
+
+## How it is checked
+
+`npm test` converts the example as FBX and as GLB and compares the two: every bone within 1 mm, arms level, feet on the floor, 52 bones, the face connected. Two Mixamo characters from the three.js examples were also converted by hand, and the results passed the official glTF validator without errors.
+
+## 日本語
+
+**FBX を VRM に変換するツールです。** Unity も Blender も使わず、コマンド一つで、リグ付きの FBX・GLB・glTF を VRM 0.x または VRM 1.0 のアバターにします。Mixamo のキャラクターにも対応し、指、まばたき、口の形も自動でつなぎます。無料、オープンソース（MIT）です。
+
+- インストールせずにブラウザで変換：[almighty.you/fbx-to-vrm](https://almighty.you/fbx-to-vrm)
+- イラストや写真から VRM を作る：[almighty.you/ja/image-to-vrm](https://almighty.you/ja/image-to-vrm)（結果を見てから 800 円）
+
+## Licence
+
+The program is MIT. The example character is in the public domain (CC0). Made by [Almighty](https://almighty.you).
