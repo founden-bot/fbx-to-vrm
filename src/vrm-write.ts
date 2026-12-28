@@ -32,7 +32,7 @@
  * are written uncompressed, since UniVRM reads neither Draco nor meshopt.
  */
 
-import { Document, Logger, WebIO, type Accessor, type Mesh, type Node, type Primitive, type PrimitiveTarget, type Texture } from "@gltf-transform/core";
+import { Document, Logger, VertexLayout, WebIO, type Accessor, type Mesh, type Node, type Primitive, type PrimitiveTarget, type Texture } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { dequantize, prune } from "@gltf-transform/functions";
 import { readGlbChunks, writeGlb } from "./gltf-container.ts";
@@ -1259,7 +1259,9 @@ export async function writeVrm(doc: Document, options: VrmWriteOptions, image: V
   });
   await doc.transform(prune({ propertyTypes: ["Accessor"], keepLeaves: true, keepAttributes: true }));
   root.getAsset().generator = "Almighty VRM writer (almighty.you)";
-  const glb = await new WebIO().registerExtensions(ALL_EXTENSIONS).writeBinary(doc);
+  // Each kind of vertex data in a stretch of its own. Mixed, as the library writes by default, an avatar turns into a burst of spikes
+  // in apps with a UniVRM before 0.108.0 (it read past byteStride), and does not open in programs with an older three-vrm.
+  const glb = await new WebIO().registerExtensions(ALL_EXTENSIONS).setVertexLayout(VertexLayout.SEPARATE).writeBinary(doc);
   const { json, bin } = readGlbChunks(glb);
 
   const nodeOf = new Map<string, number>();

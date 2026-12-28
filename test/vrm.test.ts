@@ -67,6 +67,14 @@ test("a character in centimetres is brought to metres", async () => {
   assert.ok(Math.abs(made.heightM - 1.6) < 0.02);
 });
 
+test("each kind of vertex data has a stretch of its own, as apps with a UniVRM before 0.108 need", async () => {
+  for (const version of ["0", "1"] as const) {
+    const { json } = readGlbChunks((await toVrm(GLB, { version })).bytes) as { json: Json };
+    const size = (a: Json) => ({ 5121: 1, 5123: 2, 5125: 4, 5126: 4 } as Json)[a.componentType] * ({ SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 } as Json)[a.type];
+    for (const a of json.accessors) if (a.bufferView !== undefined) assert.ok([undefined, 0, size(a)].includes(json.bufferViews[a.bufferView].byteStride), `${a.name || a.type} is mixed with others`);
+  }
+});
+
 test("a model without a skeleton is refused with what to do", async () => {
   await assert.rejects(writeVrm(new Document(), { version: "0", name: "Box", author: "Almighty" }, redraw), /no skeleton/);
 });

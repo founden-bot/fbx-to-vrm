@@ -1,6 +1,6 @@
 {
   "name": "fbx-to-vrm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Turn a rigged FBX, GLB or glTF character into a VRM avatar (VRM 0.x or 1.0) from the command line. No Unity, no Blender.",
   "license": "MIT",
