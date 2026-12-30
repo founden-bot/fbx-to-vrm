@@ -1,5 +1,8 @@
 # FBX to VRM
 
+**English** | [日本語](README.ja.md) | [繁體中文](README.zh-TW.md)
+
+
 Turns a rigged FBX, GLB or glTF character into a **VRM avatar** (VRM 0.x or VRM 1.0) with one command. Free and open source (MIT). No Unity, no Blender, no account, nothing uploaded.
 
 A VRM is the avatar file that VTuber and virtual-world apps open: VSeeFace, Warudo, VMagicMirror, 3tene, cluster, and web pages made with three-vrm. An FBX from Mixamo or a game engine has the same body and skeleton, but not the names, the pose and the settings those apps need. This program adds them.
