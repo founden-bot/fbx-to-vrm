@@ -86,3 +86,13 @@ In a web page, use `writeVrm` from `src/vrm-write.ts`. It takes a [glTF Transfor
 ## Licence
 
 The program is MIT. The example character is in the public domain (CC0). Made by [Almighty](https://almighty.you).
+
+## Automate VRM, FBX, PMX & GLB Pipelines via REST API
+
+If you want to generate rigged VRM/FBX/PMX/GLB characters or convert 3D files programmatically from Node.js, Python, or CI pipelines, Almighty exposes the same pipeline over one unified REST API:
+
+- `POST https://almighty.you/api/v1/characters` (8 credits): Generate rigged 65-bone characters exporting VRM 1.0, VRM 0.x, FBX, PMX, and GLB
+- `POST https://almighty.you/api/v1/rig` (3 credits): Auto-rig existing humanoid meshes
+- `POST https://almighty.you/api/v1/convert` (**free with API key**): Synchronous 3D format conversion
+
+Full docs: https://almighty.you/docs/api | API console: https://almighty.you/app/api | OpenAPI 3.1: https://almighty.you/openapi.json
