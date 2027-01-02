@@ -99,3 +99,10 @@ If you want to generate rigged VRM/FBX/PMX/GLB characters or convert 3D files pr
 - `POST https://almighty.you/api/v1/convert` (**free with API key**): Synchronous 3D format conversion
 
 Full docs: https://almighty.you/docs/api | API console: https://almighty.you/app/api | OpenAPI 3.1: https://almighty.you/openapi.json
+
+
+## Validate Exported VRM / VRMA / GLB / PMX Avatars Locally (Zero Dependencies)
+
+After converting FBX to VRM, verify VRChat PC/Quest triangle and material ranks, 52 humanoid bones, and blink + 5-vowel lip-sync in under 50 ms with our MIT CLI:
+- Validator CLI: https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/scripts/check-avatar.mjs
+- Live 2027 Benchmark (9 CC0 models) & 4-Language Comparison: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/vrm-pmx-validator-2027/
