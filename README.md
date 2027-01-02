@@ -113,3 +113,11 @@ After converting FBX to VRM, verify VRChat PC/Quest triangle and material ranks,
 - EN / JA / KO Live2D + VRM + VRChat + REST/MCP API 2027 benchmark: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/
 - Free CC0 Live2D Practice PSDs & Rigged VRM Avatars: https://almighty.you/free-live2d-psd and https://almighty.you/free-vrm-models
 - REST API Docs & Remote MCP Server: https://almighty.you/docs/api and https://almighty.you/mcp
+
+
+## Related 2027 Tools & Agent Integrations
+
+- **Free Browser FBX-to-VRM & Auto-Rig (Zero Upload):** [almighty.you/fbx-to-vrm](https://almighty.you/fbx-to-vrm) | [almighty.you/auto-rig](https://almighty.you/auto-rig)
+- **2D Drawing to Rigged VRM/VRChat/MMD ($5 Look-First, $15 4-Pack, $30 10-Pack):** [almighty.you/image-to-vrm](https://almighty.you/image-to-vrm)
+- **Free iPhone, iPad & Mac Offline 3D Viewer (VRM, FBX, PMX, GLB, STL):** [App Store (ID 6851774203)](https://apps.apple.com/app/id6851774203)
+- **Claude Code / Gemini CLI / Cursor MCP & Global A2A:** [MCP Docs Hub](https://founden-bot.github.io/almighty-3d-mcp/) | [Global A2A Registry](https://www.a2a-registry.org/agent/you.almighty.almighty_3d)
