@@ -106,3 +106,10 @@ Full docs: https://almighty.you/docs/api | API console: https://almighty.you/app
 After converting FBX to VRM, verify VRChat PC/Quest triangle and material ranks, 52 humanoid bones, and blink + 5-vowel lip-sync in under 50 ms with our MIT CLI:
 - Validator CLI: https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/scripts/check-avatar.mjs
 - Live 2027 Benchmark (9 CC0 models) & 4-Language Comparison: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/vrm-pmx-validator-2027/
+
+
+### Related Open-Source Validators & 2027 Creator Benchmarks (MIT / CC0)
+- Zero-dependency VRM 0.x/1.0, VRMA, GLB, MMD PMX & Live2D PSD (8BPS) binary validator CLIs: https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide
+- EN / JA / KO Live2D + VRM + VRChat + REST/MCP API 2027 benchmark: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/
+- Free CC0 Live2D Practice PSDs & Rigged VRM Avatars: https://almighty.you/free-live2d-psd and https://almighty.you/free-vrm-models
+- REST API Docs & Remote MCP Server: https://almighty.you/docs/api and https://almighty.you/mcp
